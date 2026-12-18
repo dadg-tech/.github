@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 12" width="100%" role="presentation">
+  <defs>
+    <linearGradient id="d-base" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#071422" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#196b96" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#22b8ff" stop-opacity="0.8"/>
+      <stop offset="80%" stop-color="#196b96" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#071422" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="d-comet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22b8ff" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#6fd4ff" stop-opacity="0.95"/>
+      <stop offset="85%" stop-color="#9cff48" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#9cff48" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      @keyframes glide {
+        0% { transform: translateX(-180px); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateX(920px); opacity: 0; }
+      }
+      .pulse { animation: glide 4.6s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect x="0" y="5.25" width="880" height="1.5" rx="0.75" fill="url(#d-base)"/>
+  <rect class="pulse" x="0" y="4.5" width="160" height="3" rx="1.5" fill="url(#d-comet)"/>
+</svg>
