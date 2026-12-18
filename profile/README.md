@@ -8,6 +8,10 @@
   <a href="https://dadg-tech.github.io"><b>🌐 dadg-tech.github.io</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/orgs/dadg-tech/repositories"><b>📦 Repositories</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/orgs/dadg-tech/discussions"><b>💬 Discussions</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://web.tribute.tg/d/WNc"><b>☕ Support via Tribute</b></a>
 </p>
 
 <p align="center">
