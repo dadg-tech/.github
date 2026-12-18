@@ -1,0 +1,13 @@
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: What did you build or set up?
+      description: Tell us which DADG Labs tools you used and how they fit into your workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Links, screenshots, or tips
+      description: Share anything that would help someone try your setup.

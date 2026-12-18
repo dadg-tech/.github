@@ -1,0 +1,13 @@
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+      description: Name the tool or project and describe the idea.
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What would it help you do?
+      description: Share a concrete use case or your current workaround.

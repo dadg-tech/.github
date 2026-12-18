@@ -1,0 +1,91 @@
+# Example caller job under jobs:
+#   update-homebrew:
+#     uses: dadg-tech/.github/.github/workflows/update-homebrew-cask.yml@main
+#     needs: release
+#     with:
+#       cask: localllmbar
+#       version: "1.2.3"
+#       sha256: ${{ needs.release.outputs.sha256 }}
+#     secrets:
+#       HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+# The token needs write access to the contents of dadg-tech/homebrew-tap.
+
+name: Update Homebrew cask
+
+'on':
+  workflow_call:
+    inputs:
+      cask:
+        type: string
+        required: true
+      version:
+        type: string
+        required: true
+      sha256:
+        type: string
+        required: true
+    secrets:
+      HOMEBREW_TAP_TOKEN:
+        required: true
+
+permissions: {}
+
+jobs:
+  update-cask:
+    runs-on: ubuntu-latest
+    env:
+      CASK: ${{ inputs.cask }}
+    steps:
+      - name: Check out the Homebrew tap
+        uses: actions/checkout@v6
+        with:
+          repository: dadg-tech/homebrew-tap
+          ref: main
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+
+      - name: Update the cask
+        env:
+          VERSION: ${{ inputs.version }}
+          SHA256: ${{ inputs.sha256 }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          cask = os.environ["CASK"]
+          version = os.environ["VERSION"]
+          sha256 = os.environ["SHA256"]
+
+          if not re.fullmatch(r"[a-z0-9][a-z0-9+_.@-]*", cask):
+              raise SystemExit("Invalid cask name")
+          if not re.fullmatch(r"[0-9A-Za-z][0-9A-Za-z.,+_:-]*", version):
+              raise SystemExit("Invalid cask version")
+          if not re.fullmatch(r"[0-9a-fA-F]{64}", sha256):
+              raise SystemExit("Expected a 64-digit SHA-256 checksum")
+
+          path = Path("Casks") / f"{cask}.rb"
+          content = path.read_bytes().decode("utf-8")
+          for directive, value in (("version", version), ("sha256", sha256.lower())):
+              pattern = rf'^([ \t]*{directive}[ \t]+)"[^"\r\n]*"(?=[ \t]*(?:#|[\r]?$))'
+              content, count = re.subn(
+                  pattern, lambda match: f'{match[1]}"{value}"', content, flags=re.MULTILINE
+              )
+              if count != 1:
+                  raise SystemExit(f"Expected exactly one quoted {directive} in {path}")
+
+          path.write_bytes(content.encode("utf-8"))
+          PY
+          ruby -c "Casks/$CASK.rb"
+
+      - name: Commit and push changes
+        shell: bash
+        run: |
+          git add -- "Casks/$CASK.rb"
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update $CASK cask"
+          git push origin HEAD:main
